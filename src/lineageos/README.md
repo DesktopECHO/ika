@@ -199,7 +199,9 @@ normal signing flow. `WITH_ADB_INSECURE` is only enabled for `userdebug` builds;
 `scrcpy` does not require root or insecure ADB. For `user` builds, `ika` uses
 the host user's `~/.android/adbkey` and passes its public key to the guest in
 bootconfig. The guest installs that key during `post-fs-data`; this replaces
-the guest's ADB key list on each boot.
+the guest's ADB key list on each boot, and clears the times Android keeps of
+each key's last connection, so that the key never expires however long Ika
+goes unused (Android drops a key unused for 7 days).
 Cuttlefish exposes guest TCP ADB on port `5555` through the host proxy at
 `127.0.0.1:6520` for the first instance.
 

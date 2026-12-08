@@ -1,5 +1,11 @@
+# The host's adb key, from androidboot.ika.adb_pubkey, becomes the only key in
+# adb_keys on every boot. adb_temp_keys.xml goes, so that the framework adds
+# the key with the current time rather than dropping it as unused for longer
+# than adb_allowed_connection_time (7 days), which would leave the host
+# unauthorized.
 on post-fs-data && property:ro.boot.ika.adb_pubkey=*
     mkdir /data/misc/adb 02750 system shell
+    rm /data/misc/adb/adb_temp_keys.xml
     write /data/misc/adb/adb_keys ${ro.boot.ika.adb_pubkey}
     chown system shell /data/misc/adb/adb_keys
     chmod 0640 /data/misc/adb/adb_keys
